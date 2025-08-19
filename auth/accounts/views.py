@@ -9,12 +9,12 @@ from .models import User,Token
 from .serializers import UserSerializer,RegistrationSerializer,LoginSerializer
 
 def get_user_from_token(request):
-    auth_header = request.header.get("Authorization")
+    auth_header = request.headers.get("Authorization")
 
     if not auth_header or not auth_header.startswith("Token "):  
         return None 
 
-    key = auth_header.split[" "]
+    key = auth_header.split(" ")[1]
 
     try:
         token = Token.objects.get(key = key)
@@ -59,7 +59,7 @@ class MeView(APIView):
 
         if not user:
             return Response({"Not authenticated"})
-        return Response({UserSerializer(user).data})
+        return Response(UserSerializer(user).data)
     
 class LogoutView(APIView):
     def post(self,request):
